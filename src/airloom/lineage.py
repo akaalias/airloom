@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 from .dbstore import Store
-from .gallery import GH_RIBBON_HTML, NAV_CSS, nav_html
+from .gallery import GH_RIBBON_HTML, NAV_CSS, canonical_html, nav_html
 from .genome import describe_genome
 
 OPERATOR_COLORS = {
@@ -579,6 +579,7 @@ a{{color:var(--accent);text-decoration:none}}
 </style>
 <meta charset="utf-8">
 <title>Airloom — family tree</title>
+{canonical_html("lineage.html")}
 <div class="wrap">
 {nav_html("family tree")}
 <h1>family tree &mdash; run <code>{run_id}</code></h1>

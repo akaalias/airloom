@@ -22,6 +22,26 @@ from pathlib import Path
 from .dbstore import Store
 from .genome import describe_genome
 
+SITE_URL = "https://alexisrondeau.me/airloom/"
+
+
+def canonical_html(page: str = "") -> str:
+    """The page's own public address, so index.html and / count as one
+    page; `page` is the file name, empty for the landing page."""
+    return f'<link rel="canonical" href="{SITE_URL}{page}">'
+
+
+# the last line of every page: the series this project belongs to, with
+# a link to its hub, so readers and search engines reach the other loops.
+# Self-contained like the ribbon it travels with.
+SERIES_HTML = (
+    '<p id="series" style="margin:44px auto 36px;padding:0 24px;'
+    "text-align:center;font:13.5px 'Palatino','Palatino Linotype',"
+    "'Book Antiqua',Georgia,serif;color:#6b6a60\">"
+    'One of <a href="https://alexisrondeau.me/autoresearch/" '
+    'style="color:#8c2f1f">Alexis Rondeau&rsquo;s autoresearch loops</a>.'
+    "</p>")
+
 # diagonal github ribbon, pinned bottom-right over every layer (overlays
 # included). Self-contained (style + anchor, literal colors) so every
 # generated or static page can embed the same snippet.
@@ -37,6 +57,7 @@ GH_RIBBON_HTML = (
     "#gh-ribbon:hover{background:#8c2f1f;color:#fffff8}"
     "@media(max-width:600px){#gh-ribbon{right:-50px;bottom:24px;"
     "font-size:9px;letter-spacing:.09em;padding:5px 44px}}</style>"
+    + SERIES_HTML +
     '<a id="gh-ribbon" href="https://github.com/akaalias/airloom" '
     'target="_blank" rel="noopener">view on GitHub</a>')
 
@@ -3608,6 +3629,7 @@ def write_gallery(store: Store, run_id: str, results_dir: Path,
              'initial-scale=1">',
              # auto-refresh is JS-based so an open overlay is never killed
              "<title>Airloom — the frame gallery</title>",
+             canonical_html("log.html"),
              '<div class="wrap">',
              nav_html("research log"),
              f"<h1>Airloom &mdash; run <code>{html.escape(run_id)}</code></h1>",

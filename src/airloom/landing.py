@@ -16,7 +16,7 @@ import math
 from pathlib import Path
 
 from .dbstore import Store
-from .gallery import (CARD_CSS, GH_RIBBON_HTML, LAZY_IMG_JS, NAV_CSS,
+from .gallery import (CARD_CSS, GH_RIBBON_HTML, SITE_URL, canonical_html, LAZY_IMG_JS, NAV_CSS,
                       OVERLAY_CSS, TUFTE_TOKENS, VIEWER_JS, _fmt,
                       _mesh_js_for, _rel, candidate_card_html, nav_html,
                       overlay_html)
@@ -413,7 +413,6 @@ window.addEventListener("resize",function(){trailState.redraw()});
 """
 
 
-SITE_URL = "https://alexisrondeau.me/airloom/"
 
 
 def write_share_card(results_dir: Path, store, run_id: str,
@@ -655,7 +654,8 @@ def write_landing(store: Store, run_id: str, results_dir: Path) -> Path:
              '<meta charset="utf-8">',
              '<meta name="viewport" content="width=device-width,'
              'initial-scale=1">',
-             "<title>Airloom &mdash; an evolved drone frame</title>",
+             "<title>Airloom &mdash; an evolved quadcopter frame</title>",
+             canonical_html(),
              *social_meta,
              f"<style>{LANDING_CSS}{TIMELINE_TWEAKS_CSS}</style>",
              '<div class="wrap">',

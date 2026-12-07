@@ -11,6 +11,11 @@ motors, propellers, flight controller — is fixed. Runs unattended, is
 resumable after a crash, and produces a ranked, visual archive of every frame
 it ever evaluated.
 
+Airloom is one of my [autoresearch loops](https://alexisrondeau.me/autoresearch/):
+research run as a loop, after [Andrej Karpathy's autoresearch](https://github.com/karpathy/autoresearch),
+applied to a physical design instead of model training. The result, with every
+candidate explorable in 3D, is at [alexisrondeau.me/airloom](https://alexisrondeau.me/airloom/).
+
 ```
 make demo        # 3 generations x population 8, ~2-4 min on 8 cores
 make test        # pytest suite
